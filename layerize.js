@@ -387,6 +387,10 @@ function processFile(fileName, data) {
         let renamed = '1f441-fe0f-200d-1f5e8-fe0f';
         console.log(`found mis-named 1f441-200d-1f5e8, renamed to ${renamed}`);
         processFile(renamed, data);
+        for (let renamed of ['1f441-fe0f-200d-1f5e8', '1f441-200d-1f5e8-fe0f']) {
+            console.log(`found mis-named 1f441-200d-1f5e8, renamed to ${renamed}`);
+            processFile(renamed, data);
+        }
     }
 
     var parser = new xml2js.Parser({
