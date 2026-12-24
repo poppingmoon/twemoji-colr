@@ -23,21 +23,24 @@ The necessary tools can be installed via npm:
     # install dependencies from packages.json, including `grunt-webfonts`.
     npm install
 
-The build process also requires [fontforge](https://fontforge.github.io/)
-and the TTX script from the [font-tools](https://github.com/behdad/fonttools/) package to be installed, and assumes standard Perl and Python are available.
+The build process also requires [fontforge](https://fontforge.github.io/), the TTX script from the [font-tools](https://github.com/behdad/fonttools/) package, and [Inkscape](https://inkscape.org/) to be installed, and assumes standard Perl and Python are available.
 
-Both FontForge and font-tools can be installed via `homebrew` on OS X, or package managers on Linux:
+These tools can be installed via `homebrew` on OS X, or package managers on Linux:
 
     # OS X
-    brew install fonttools fontforge
+    brew install fonttools fontforge inkscape
 
     # Ubuntu, for example
-    sudo apt install fonttools fontforge python3-fontforge
+    sudo apt install fonttools fontforge python3-fontforge inkscape
 
 ## Building the font
+
+Initialize the Twemoji submodule first:
+
+    git submodule update --init --recursive
 
 Once the necessary build tools are all in place, simply running
 
     make
 
-should build the color-emoji font `build/Twemoji Mozilla.ttf` from the source SVG files found in `twe-svg.zip` file and `extras`, `overrides` directories.
+should build the color-emoji font `build/Twemoji Mozilla.ttf` from the source SVG files in `twemoji/assets/svg`, `extras`, and `overrides` directories.
